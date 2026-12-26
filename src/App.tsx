@@ -1,22 +1,169 @@
-import { useState } from 'react';
-import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { ArrowDownRight, ArrowUpRight, AudioLines, BriefcaseBusiness, Code2, Disc3, ExternalLink, Github, GraduationCap, Linkedin, Menu, Music2, Radio, Users, X } from 'lucide-react';
-import { academicMilestones, navigation, outreach, projects, roboticsYears } from './content';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { Decor, PatrolBot, PlayRobot } from './Extras';
+import { addMotion } from './motion';
 
-function Layout({ children }: { children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const location = useLocation();
-  const page = location.pathname === '/' ? 'about' : location.pathname.slice(1);
-  return <div className={`site-shell page-${page}`}><header className="topbar"><NavLink to="/" className="brand" onClick={() => setOpen(false)}><span className="brand-mark">A</span><span>Portfolio<span className="brand-dot">.</span></span></NavLink><button className="menu-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button><nav className={`nav ${open ? 'nav-open' : ''}`} aria-label="Main navigation">{navigation.map(n => <NavLink key={n.path} to={n.path} end={n.path === '/'} onClick={() => setOpen(false)} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}><span className="nav-icon">{n.icon}</span>{n.label}</NavLink>)}</nav><a className="top-cta" href="mailto:hello@example.com">Get in touch <ArrowUpRight size={15}/></a></header><main key={location.pathname} className="page-enter">{children}</main><footer className="footer"><div className="social-links"><a className="linkedin-link" href="https://www.linkedin.com/in/alhadi-ghenniwa-940b81320" target="_blank" rel="noreferrer" aria-label="Visit Alhadi Ghenniwa on LinkedIn"><Linkedin size={18}/></a><a className="github-link" href="https://github.com/ThatLibyanGuy759" target="_blank" rel="noreferrer" aria-label="Visit ThatLibyanGuy759 on GitHub"><Github size={18}/></a></div><span>Made with curiosity, in progress.</span><span>London · Ontario <span className="brand-dot">●</span></span></footer></div>;
+function Gear({ className }: { className: string }) {
+  return <svg className={`gear ${className}`} viewBox="0 0 100 100" aria-hidden="true"><path fillRule="evenodd" d="M90.0,50.0 L99.8,53.9 L98.6,61.7 L88.0,62.4 L84.6,70.0 L91.2,78.3 L86.3,84.4 L76.8,79.7 L70.0,84.6 L71.5,95.1 L64.2,97.9 L58.3,89.1 L50.0,90.0 L46.1,99.8 L38.3,98.6 L37.6,88.0 L30.0,84.6 L21.7,91.2 L15.6,86.3 L20.3,76.8 L15.4,70.0 L4.9,71.5 L2.1,64.2 L10.9,58.3 L10.0,50.0 L0.2,46.1 L1.4,38.3 L12.0,37.6 L15.4,30.0 L8.8,21.7 L13.7,15.6 L23.2,20.3 L30.0,15.4 L28.5,4.9 L35.8,2.1 L41.7,10.9 L50.0,10.0 L53.9,0.2 L61.7,1.4 L62.4,12.0 L70.0,15.4 L78.3,8.8 L84.4,13.7 L79.7,23.2 L84.6,30.0 L95.1,28.5 L97.9,35.8 L89.1,41.7Z M50 32a18 18 0 1 0 0.1 0Z"/></svg>;
 }
-function Kicker({ children }: { children: React.ReactNode }) { return <div className="kicker"><span className="kicker-line"/>{children}</div>; }
-function Heading({ kicker, title, description }: { kicker: string; title: React.ReactNode; description?: string }) { return <div className="page-heading"><Kicker>{kicker}</Kicker><h1>{title}</h1>{description && <p>{description}</p>}</div>; }
-function Placeholder({ label, className = '', src, alt }: { label: string; className?: string; src?: string; alt?: string }) { return <div className={`media-placeholder ${className}`}>{src ? <img src={src} alt={alt ?? label} loading="lazy"/> : <div className="placeholder-orbit"/>}<span className="placeholder-label">{label}</span></div>; }
-function About() { return <><section className="hero"><div className="hero-copy"><Kicker>INDEPENDENT THINKING · BUILT OVER TIME</Kicker><h1>Curious by nature.<br/><em>Builder</em> by choice.</h1><p className="hero-sub">A personal portfolio of things I’m learning, making, and contributing to.</p><a className="text-link" href="#intro">Get to know me <ArrowDownRight size={16}/></a><div className="hero-note"><span className="status-pip"/> Grade 11 · Oakridge Secondary School</div></div><div className="hero-visual"><div className="portrait-frame"><div className="portrait-abstract profile-photo"><img src="/Profile%20Pic.jpg" alt="Profile portrait"/><div className="portrait-caption">PROFILE PHOTO</div></div></div><div className="hero-index">01 / PERSONAL ARCHIVE</div></div></section><section id="intro" className="section intro-grid"><div><Kicker>01 — A LITTLE ABOUT ME</Kicker><h2>A story that’s<br/>still <em>being written.</em></h2></div><div className="editable-copy"><span className="edit-label">YOUR INTRODUCTION</span><p>Hi, my name is Alhadi Hamada Ghenniwa. I am a grade 11 student with a passion in STEM and learning about new technologie sand how to make them work.</p><span className="edit-label">PASSIONS & INTERESTS</span><p>I have a passion for computer science, software engineering, and robotics. From movies to competitions, there is always something new for me to discover in these fields.</p><span className="edit-label">HOW I APPROACH PROGRAMMING</span><p>Programming is another form of art. An empty C# file is an open canvas where I can create a world full of innovation.</p><span className="edit-label">PERSONAL GOALS</span><p>I hope to get into my dream universities, find a good job, and keep doing what I enjoy most.</p></div></section><section className="section"><Kicker>02 — A FEW THREADS</Kicker><div className="stat-grid"><div className="stat"><strong>~10<span> yrs</span></strong><span>Exploring programming</span></div><div className="stat"><strong>~6<span> yrs</span></strong><span>Working with Unity</span></div><div className="stat"><strong>10<span>+</span></strong><span>Languages & technologies explored</span></div><div className="stat"><strong>3739</strong><span>FRC team · Captain</span></div></div></section><section className="section closing-strip"><div><Kicker>MORE THAN CODE</Kicker><h2>Teamwork, music,<br/>and showing up.</h2></div><p>From the robot to the band room, I keep finding new ways to learn alongside other people.</p></section></>; }
-function Academics() { return <><Heading kicker="LEARNING · IN PROGRESS" title={<>Foundations for<br/><em>what comes next.</em></>} description="A growing academic and technical foundation, shaped by curiosity and a long-running interest in making software."/><section className="section academic-top"><div className="school-card glass"><GraduationCap size={22}/><div><span className="edit-label">CURRENTLY STUDYING</span><h2>Oakridge Secondary School</h2><p>Grade 11 · Ontario, Canada</p></div></div><div className="grade-feature"><span className="edit-label">COMPUTER SCIENCE · ICS3U</span><strong>96<span>%</span></strong><span>Grade 11 course result</span></div></section><section className="section"><Kicker>01 — ACADEMIC RECORD</Kicker><div className="timeline">{academicMilestones.map((m,i)=><div className="timeline-row" key={m.year}><span className="timeline-index">0{i+1}</span><span className="timeline-year">{m.year}</span><div><h3>{m.title}</h3><p>{m.detail}</p></div></div>)}</div></section><section className="section split-section"><div><Kicker>02 — PROGRAMMING, OVER TIME</Kicker><h2>Started with a<br/><em>game dev dream.</em></h2><p className="body-copy">Programming has been a personal passion for approximately ten years. It began with wanting to become a game developer, and grew through years of working with Unity and exploring technologies out of curiosity.</p></div><div className="glass tech-panel"><span className="edit-label">STRONGEST LANGUAGES</span><div className="tech-feature">C <span>Systems & fundamentals</span></div><div className="tech-feature">C++ <span>Native projects</span></div><div className="tech-feature">C# <span>Unity & more</span></div><span className="edit-label tech-label">ALSO EXPLORED · LANGUAGES</span><div className="chip-list">{['Java','JavaScript','HTML','CSS','Python','Go'].map(x=><span className="chip" key={x}>{x}</span>)}</div><span className="edit-label tech-label">FRAMEWORKS & TECHNOLOGIES</span><div className="chip-list">{['React','Flask','Flutter'].map(x=><span className="chip" key={x}>{x}</span>)}</div></div></section></>; }
-function Robotics() { return <><Heading kicker="FRC TEAM 3739 · OAKBOTICS" title={<>From first commit<br/>to <em>Team Captain.</em></>} description="A progression through programming, alliance strategy, business responsibilities, and outreach with FRC Team 3739."/><section className="section robot-banner"><div className="robot-title"><span className="robot-number">3739</span><div><span className="edit-label">FIRST ROBOTICS COMPETITION</span><h2>Oakbotics</h2><p>Learning to build, lead, and work as one team.</p></div></div><Placeholder label="OAKBOTICS ROBOT" src="/Robot%20Photo.JPG" alt="Oakbotics robot"/></section><section className="section"><Kicker>01 — THREE YEARS, MORE RESPONSIBILITY</Kicker><div className="year-grid">{roboticsYears.map((y,i)=><article className={`year-card ${i===2?'current':''}`} key={y.year}><div className="year-head"><span>{y.year}</span><span className="year-ordinal">0{i+1}</span></div><h3>{y.role}</h3><p>{y.detail}</p><div className="tag-cloud">{y.tags.map(t=><span className="chip" key={t}>{t}</span>)}</div></article>)}</div></section><section className="section"><Kicker>02 — CONTRIBUTIONS</Kicker><div className="contribution-grid"><article className="contribution-card"><Code2/><span className="edit-label">TECHNICAL · MENTORSHIP</span><h3>Programming</h3><p>Worked with Java, taught members and introduced basic object-oriented programming. Built technical and critical-thinking skills, learned how autonomous robot systems operate during autonomous, and explored computer vision and its applications in robotics.</p></article><article className="contribution-card"><Users/><span className="edit-label">COLLABORATION · MATCH DAY</span><h3>Strategy</h3><p>Worked with teams around the province on alliance strategy, match preparation, and decisions aimed at the best possible outcome for our alliance. Communication and teamwork were central to the work.</p></article><article className="contribution-card"><BriefcaseBusiness/><span className="edit-label">FUNDING · COORDINATION</span><h3>Business</h3><p>Managed team finances, collected sponsorships, helped coordinate outreach, kept members on task with cold calls and emails, and helped identify potential sponsorship opportunities.</p></article></div></section><section className="section"><Kicker>03 — OAKBOTICS IN THE COMMUNITY</Kicker><h2>Making robotics<br/><em>visible and welcoming.</em></h2><div className="outreach-grid">{outreach.map(([name,detail],i)=><article className="outreach-card" key={name}><span className="outreach-num">0{i+1}</span><h3>{name}</h3><p>{detail}</p></article>)}</div></section><section className="section photo-row"><Placeholder label="TEAM AT COMPETITION" src="/Drive%20Team%20photo.jpg" alt="Oakbotics drive team"/><Placeholder label="TEAM GAME PLANNING" src="/Game%20Planning%20robotics.jpg" alt="Oakbotics team planning"/></section></>; }
-function Deca() { return <><Heading kicker="OAKRIDGE DECA · CHAPTER INVOLVEMENT" title={<>Backing the people<br/>who make it <em>happen.</em></>} description="Sponsorship work, chapter participation, and competition experience with Oakridge DECA."/><section className="section deca-role glass"><div className="deca-badge"><BriefcaseBusiness size={25}/></div><div><span className="edit-label">POSITION</span><h2>Director of Sponsorships</h2><p>Helping collect sponsorships and funding while supporting the chapter’s financial sustainability.</p></div><span className="role-mark">D/S</span></section><section className="section"><Kicker>01 — COMPETITION EXPERIENCE</Kicker><div className="deca-timeline"><article><span className="edit-label">2026 · DECA</span><h3>Invited for LDA</h3><p>Did not qualify for Provincials; invited for LDA, a presentation event on how to be a leader in DECA.</p></article><article><span className="edit-label">2027 · DECA</span><h3>Chapter competitor</h3><p>Competed in DECA during 2027; did not qualify for Provincials.</p></article></div></section><section className="section sponsor-panel"><div><Kicker>02 — SPONSORSHIP WORK</Kicker><h2>Still building<br/><em>the next chapter.</em></h2><p className="body-copy">Sponsorship work is ongoing. This space is ready for an update when progress is complete.</p></div><div className="sponsor-placeholder"><span className="status-pip"/><span>IN PROGRESS</span><div className="sponsor-line"/><span className="sponsor-future">Future sponsorship updates<br/>and confirmed milestones</span></div></section></>; }
-function Music() { return <><Heading kicker="MUSIC · A DIFFERENT KIND OF PRACTICE" title={<>Finding my place<br/>in the <em>ensemble.</em></>} description="Four years on tuba, three on trombone, and a steady part of the high school music community."/><section className="section instrument-band"><div className="instrument-card tuba"><AudioLines/><span className="edit-label">PRIMARY INSTRUMENT</span><strong>Tuba</strong><span>4 years</span><div className="instrument-wave">〰 〰 〰</div></div><div className="instrument-card trombone"><Music2/><span className="edit-label">ALSO PLAY</span><strong>Trombone</strong><span>3 years</span><div className="instrument-wave">〰 〰 〰</div></div><div className="instrument-card solo-card"><Disc3/><span className="edit-label">PERFORMED AT</span><strong>London Kiwanis</strong><span>Music Festival solos</span><div className="festival-note">Senior Band + Junior Jazz</div></div></section><section className="section"><Kicker>01 — HIGH SCHOOL YEARS</Kicker><div className="music-years"><article><span className="music-grade">GRADE 9</span><div className="music-entry"><h3>Grade 9 Band</h3><p>Tuba</p></div><div className="music-entry"><h3>Junior Jazz</h3><p>Trombone · 3rd Chair</p></div><div className="music-entry"><h3>Choir</h3><p>Bass</p></div><div className="music-entry"><h3>Moved up</h3><p>Performed with Grade 10 Band</p></div></article><article><span className="music-grade">GRADE 10</span><div className="music-entry"><h3>Junior Band</h3><p>Tuba</p></div><div className="music-entry"><h3>Senior Band</h3><p>Tuba · two-time soloist</p></div><div className="music-entry"><h3>Junior Jazz</h3><p>1st Chair Trombone · Soloist</p></div><div className="music-entry"><h3>Choir / Music Council</h3><p>Baritone · General Member</p></div></article><article><span className="music-grade">GRADE 11</span><div className="music-entry"><h3>Senior Band</h3><p>Tuba</p></div><div className="music-entry"><h3>Senior Jazz</h3><p>Bass Trombone</p></div><div className="music-entry"><h3>Music Council</h3><p>General Member</p></div></article></div></section><section className="section music-note"><Radio/><div><Kicker>02 — PERFORMANCE</Kicker><h2>Solo work, shared<br/><em>with an audience.</em></h2><p>Performed solo pieces at the London Kiwanis Music Festival as part of Senior Band and Junior Jazz work.</p></div></section></>; }
-function Projects() { return <><Heading kicker="SELECTED WORK · BUILT WITH INTENTION" title={<>Ideas, tested<br/>in the <em>real world.</em></>} description="Three substantial projects at different stages, plus a smaller academic game project. A record of what I made and where I contributed."/><section className="section project-list">{projects.map((p,i)=><article className={`project-case ${p.accent}`} key={p.name}><div className="project-meta"><span className="edit-label">{p.eyebrow}</span><span className="project-count">0{i+1} / 03</span></div><div className="project-main"><div className="project-copy"><h2>{p.name}</h2><p className="project-summary">{p.summary}</p><ul>{p.details.map(d=><li key={d}>{d}</li>)}</ul><div className="chip-list">{p.tags.map(t=><span className="chip" key={t}>{t}</span>)}</div>{p.href && <a href={p.href} target="_blank" rel="noreferrer" className="project-link">Visit the game <ExternalLink size={15}/></a>}</div><div className={`project-art ${p.name==='Kitchen Queue'?'kitchen-art':p.name==='Clerkly'?'clerkly-art':''}`}>{p.name==='Kitchen Queue' && <img src="/Kitchen%20Queue%20photo.jpg" alt="Kitchen Queue game"/>}{p.name==='Clerkly' && <img src="/clerkly%20icon.png" alt="Clerkly icon"/>}<div className="art-grid"/><span className="art-symbol">{p.name==='Kitchen Queue'?'K':p.name==='Clerkly'?'C':'S'}</span><span className="art-caption">{p.name==='SONORA'?'NATIVE AUDIO · ACTIVE DEVELOPMENT':p.name==='Clerkly'?'HACKATHON PROTOTYPE · TEAM OF 3':'GMTK GAME JAM · TEAM OF 4'}</span></div></div>{p.name==='Kitchen Queue' && <div className="achievement-ribbon"><span>GMTK GAME JAM 2026</span><strong>TOP 7%</strong><span>FOR ENJOYMENT</span></div>}{p.name==='SONORA' && <div className="milestone-row"><div><span className="edit-label">PHASE 1 · HISTORICAL RESULTS</span><strong>98 / 98</strong><span>Automated tests passed</span></div><div><span className="edit-label">BUILD QUALITY</span><strong>0</strong><span>Warnings in Debug + Release</span></div><div><span className="edit-label">CURRENT STATUS</span><strong>In progress</strong><span>Ongoing independent project</span></div></div>}</article>)}</section><section className="section secondary-project"><div><span className="edit-label">ACADEMIC PROJECT · GRADE 11</span><h2>Guitar Legend:<br/><em>The Final Tour</em></h2><p>Computer Science final project, built in C++ with raylib.</p></div><span className="secondary-tech">C++ <span>·</span> raylib</span></section></>; }
-function NotFound() { return <section className="page-heading"><Kicker>NOT FOUND</Kicker><h1>This page<br/><em>isn’t here.</em></h1><NavLink to="/" className="text-link">Back to About <ArrowUpRight size={15}/></NavLink></section>; }
-export default function App() { return <Layout><Routes><Route path="/" element={<About/>}/><Route path="/academics" element={<Academics/>}/><Route path="/robotics" element={<Robotics/>}/><Route path="/deca" element={<Deca/>}/><Route path="/music" element={<Music/>}/><Route path="/projects" element={<Projects/>}/><Route path="*" element={<NotFound/>}/></Routes></Layout>; }
+
+function Ticker({ items, back }: { items: string[]; back?: boolean }) {
+  const row = [...items, ...items];
+  return <div className={back ? 'ticker back' : 'ticker'}>
+    <ul>{[...row, ...row].map((t, i) => <li key={i} aria-hidden={i >= items.length}>{t}</li>)}</ul>
+  </div>;
+}
+
+function About({ red, onSwap }: { red: boolean; onSwap: () => void }) {
+  return <>
+<div className="hero"><div className="wrap">
+<div className="row"><div>
+<h1 className="lines"><span>I build robots, </span><span>games and </span><span>software.</span></h1>
+<p>Grade 11 at Oakridge Secondary School and captain of FRC Team 3739, Oakbotics.</p>
+<div className="actions"><Link className="btn" to="/projects">See my projects</Link><Link className="btn alt" to="/robotics">My robotics story</Link></div>
+</div><div className="photo"><Gear className="g1"/><Gear className="g2"/><img src="/Profile%20Pic.jpg" alt="Alhadi Ghenniwa"/></div></div>
+<div className="bumper"><span className="big">3739</span><p>Team Captain, Oakbotics. FIRST Robotics Competition.</p><button className="swap" type="button" onClick={onSwap}>Switch to {red ? 'blue' : 'red'} alliance</button></div>
+</div></div>
+<section><div className="wrap two">
+<div><h2>Hi, I'm Alhadi.</h2><p className="lead">My full name is Alhadi Hamada Ghenniwa. I'm a Grade 11 student with a passion for STEM, learning about new technologies and how to make them work.</p></div>
+<div><p>I have a passion for computer science, software engineering, and robotics. From movies to competitions, there is always something new for me to discover in these fields.</p><br/>
+<p>Programming is another form of art. An empty C# file is an open canvas where I can create a world full of innovation.</p><br/>
+<p>I hope to get into my dream universities, find a good job, and keep doing what I enjoy most.</p></div>
+</div></section>
+<section className="dark story"><div className="wrap">
+<p className="say">I've been programming for about <em>ten years</em>, six of them in <em>Unity</em>. Our game Kitchen Queue finished in the <em>top 7%</em> for enjoyment at GMTK Game Jam 2026.</p>
+</div>
+<Ticker items={['C', 'C++', 'C#', 'Java', 'JavaScript', 'Python']} />
+<Ticker items={['Go', 'HTML', 'CSS', 'React', 'Flask', 'Flutter', 'Unity']} back />
+</section>
+<section className="floor"><div className="wrap"><h2>Things I've made</h2><div className="three">
+<Link className="box" to="/projects"><h3>Kitchen Queue</h3><p>A game jam entry where I handled all the software.</p></Link>
+<Link className="box" to="/projects"><h3>Clerkly</h3><p>A legal workflow prototype built in a six-hour hackathon.</p></Link>
+<Link className="box" to="/projects"><h3>SONORA</h3><p>A desktop music production app I'm building in C++.</p></Link>
+</div></div></section>
+  </>;
+}
+
+function Projects() {
+  return <div className="p-projects">
+<div className="title"><Decor kind="code" /><div className="wrap"><h1>Projects</h1><p>What I made and where I contributed.</p></div></div>
+<section><div className="wrap">
+<article className="proj two"><div><h2>Kitchen Queue</h2><p>A team game built for GMTK Game Jam 2026.</p>
+<ul className="pts"><li>Team of four; I implemented all the game functionality.</li><li>Placed in the top 7% for Enjoyment.</li></ul>
+<ul className="chips"><li>Unity</li><li>Game development</li></ul><a className="btn" target="_blank" rel="noreferrer" href="https://fishy-101.itch.io/kitchen-queue">Play Kitchen Queue</a></div>
+<div><img src="/Kitchen%20Queue%20photo.jpg" alt="Kitchen Queue gameplay"/></div></article>
+<article className="proj"><h2>Clerkly</h2><p className="lead">"Verified legal work. Not another meeting summary."</p>
+<ul className="pts"><li>Built by a team of three in a six-hour CANTerminal Hackathon hosted by CANTutor AI.</li><li>I mainly did the backend: API, SQLite database logic, document generation and VoiceOS integration.</li><li>The demo covers time tracking, transcript-backed facts, document edits, approval invalidation and invoices.</li></ul>
+<p>Hackathon prototype, not validated for real legal use.</p><ul className="chips"><li>Go</li><li>SQLite</li><li>React</li><li>VoiceOS</li></ul></article>
+<article className="proj"><h2>SONORA</h2><p className="lead">A native C++ desktop DAW exploring an affordable music production workflow. In development.</p>
+<ul className="pts"><li>Phase 1: audio device selection and setup, test tone playback, output monitoring and transport controls.</li><li>Creates, saves and reopens real project files.</li></ul>
+<div className="stats"><div><b>98/98</b>automated tests passed at Phase 1</div><div><b>0</b>warnings in Phase 1 Debug and Release builds</div></div><ul className="chips"><li>C++</li><li>Native desktop</li><li>Audio</li></ul></article>
+<article className="proj"><h2>Guitar Legend: The Final Tour</h2><p>Grade 11 Computer Science final project, built in C++ with raylib.</p></article>
+</div></section>
+  </div>;
+}
+
+function Robotics() {
+  return <div className="p-robotics">
+<div className="title"><Gear className="t1" /><Gear className="t2" /><Gear className="t3" /><div className="wrap"><h1>Rookie to captain</h1><p>Programming, strategy, business and outreach with FRC Team 3739, Oakbotics.</p></div></div>
+<PlayRobot />
+<section><div className="wrap two"><ol className="timeline">
+<li><span className="tag">Grade 9</span><h3>Programming Rookie to Programming Lead</h3><p>Joined as a rookie, supported the software team during Worlds as Software Lead, and became Programming Lead.</p></li>
+<li><span className="tag">Grade 10</span><h3>Programming Lead and Strategy Lead</h3><p>Balanced technical work with match strategy, team finances, sponsorship outreach and events.</p><ul className="chips"><li>Human Player</li><li>Business Rep</li><li>Outreach Rep</li><li>Finance Rep</li></ul></li>
+<li><span className="tag">Grade 11</span><h3>Team Captain</h3><p>Leading programming and strategy while coordinating business and outreach.</p><ul className="chips"><li>Programming Lead</li><li>Strategy Lead</li><li>Business Lead</li><li>Outreach Rep</li></ul></li>
+</ol><div className="shots"><img src="/Handshake.jpg" alt="Alhadi shaking hands at a robotics competition"/><img src="/Robot%20Photo.JPG" alt="The Oakbotics robot"/></div></div></section>
+<section className="floor"><div className="wrap"><h2>What I do</h2><div className="three">
+<div className="box"><h3>Programming</h3><p>Worked in Java and taught members basic object-oriented programming. Learned how robots run in autonomous mode and explored computer vision.</p></div>
+<div className="box"><h3>Strategy</h3><p>Worked with teams around the province on alliance strategy, match preparation and match-day decisions.</p></div>
+<div className="box"><h3>Business</h3><p>Managed team finances, collected sponsorships, coordinated outreach, and kept members on task with cold calls and emails.</p></div>
+</div>
+<div className="two photos"><img src="/Drive%20Team%20photo.jpg" alt="Oakbotics drive team at competition"/><img src="/Game%20Planning%20robotics.jpg" alt="Oakbotics team planning a match"/></div>
+</div></section>
+<section className="community"><div className="wrap"><h2>In the community</h2><div className="quad">
+<div className="box"><h3>Oaktalk</h3><p>We partner with Oakridge clubs to invite guest speakers on current topics.</p></div>
+<div className="box"><h3>School assemblies</h3><p>We show the robot while an emcee shares the season's accomplishments.</p></div>
+<div className="box"><h3>Feeder school demos</h3><p>Subteams explain their work, and students see the robot and learn how to join.</p></div>
+<div className="box"><h3>High School Here I Come</h3><p>Student reps introduce Oakbotics to incoming students.</p></div>
+</div></div></section>
+  </div>;
+}
+
+function Academics() {
+  return <div className="p-academics">
+<div className="title"><Decor kind="grades" /><div className="wrap"><h1>Academics</h1><p>Oakridge Secondary School, Grade 11.</p></div></div>
+<section><div className="wrap stats grades"><div><b>99%</b>ICS4U computer science (in progress)</div><div><b>96%</b>ICS3U computer science</div><div><b>Grade 9</b>Honour Roll</div><div><b>Grade 10</b>Honour Roll</div></div></section>
+<section className="floor"><div className="wrap two"><div><h2>Started with a game dev dream</h2><p>I've been programming for about ten years. It began with wanting to become a game developer, and grew through years of working with Unity and exploring technologies out of curiosity.</p></div>
+<div><h3>Strongest languages</h3><p>C for systems and fundamentals, C++ for native projects, C# for Unity and more.</p><br/><h3>Also explored</h3><ul className="chips"><li>Java</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Python</li><li>Go</li></ul><h3>Frameworks</h3><ul className="chips"><li>React</li><li>Flask</li><li>Flutter</li></ul></div></div></section>
+  </div>;
+}
+
+function Music() {
+  return <div className="p-music">
+<div className="title"><Decor kind="notes" /><div className="wrap"><h1>Low brass</h1><p>Four years on tuba, three on trombone.</p></div></div>
+<section><div className="wrap"><ol className="timeline">
+<li><span className="tag">Grade 9</span><h3>Grade 9 Band, Junior Jazz, Choir</h3><p>Tuba in band (moved up to perform with Grade 10 Band), 3rd chair trombone in Junior Jazz, bass in choir.</p></li>
+<li><span className="tag">Grade 10</span><h3>Senior Band soloist, 1st chair trombone</h3><p>Tuba in Junior Band and Senior Band (two-time soloist), 1st chair and soloist in Junior Jazz, baritone in choir, Music Council member.</p></li>
+<li><span className="tag">Grade 11</span><h3>Senior Band and Senior Jazz</h3><p>Tuba in Senior Band, bass trombone in Senior Jazz, Music Council member.</p></li>
+</ol><p className="lead">I've performed solo pieces at the London Kiwanis Music Festival.</p></div></section>
+  </div>;
+}
+
+function Deca() {
+  return <div className="p-deca">
+<div className="title"><Decor kind="chart" /><div className="wrap"><h1>DECA</h1><p>Director of Sponsorships, Oakridge DECA.</p></div></div>
+<section><div className="wrap">
+<div className="role">
+<div><h2>Funding the chapter</h2><p>I help collect sponsorships and funding and support the chapter's financial sustainability.</p></div>
+<ol className="track"><li style={{ '--i': 0 } as React.CSSProperties}><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V10l16-5v35M24 18l16 5v17M4 40h40M13 16h6M13 24h6M13 32h6M30 29h4M30 35h4"/></svg></span>Sponsors</li><li style={{ '--i': 1 } as React.CSSProperties}><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a18 18 0 1 0 0.1 0M30 17c-2-4-12-4-12 2s12 3 12 9-10 7-13 2M24 11v3M24 34v3"/></svg></span>Funding</li><li style={{ '--i': 2 } as React.CSSProperties}><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9a6 6 0 1 0 0.1 0M10 18a4.5 4.5 0 1 0 0.1 0M38 18a4.5 4.5 0 1 0 0.1 0M13 41v-6c0-15 22-15 22 0v6M3 39v-4c0-7 5-9 10-8M45 39v-4c0-7-5-9-10-8"/></svg></span>Our chapter</li></ol>
+</div>
+</div></section>
+<section className="floor"><div className="wrap"><h2>Competing</h2><div className="events">
+<article className="event">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h36v24H6zM24 32v6M15 44l9-6 9 6M14 24l7-7 5 5 8-9"/></svg>
+<h3>Invited for LDA</h3><p>Didn't qualify for Provincials, and was invited to LDA, a presentation event on leadership in DECA.</p></article>
+<article className="event">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 44V5M12 8h26l-6 9 6 9H12"/></svg>
+<h3>Chapter competitor</h3><p>Competed with the Oakridge chapter.</p></article>
+</div></div></section>
+  </div>;
+}
+
+function NotFound() {
+  return <div className="title"><div className="wrap"><h1>Page not found</h1><p><Link to="/">Back to About</Link></p></div></div>;
+}
+
+const navigation = [['/', 'About'], ['/projects', 'Projects'], ['/robotics', 'Robotics'], ['/academics', 'Academics'], ['/music', 'Music'], ['/deca', 'DECA']];
+
+export default function App() {
+  const [red, setRed] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => { document.documentElement.dataset.alliance = red ? 'red' : 'blue'; }, [red]);
+  useEffect(() => {
+    const label = navigation.find(([path]) => path === pathname)?.[1];
+    document.title = label && pathname !== '/' ? `${label} | Alhadi Ghenniwa` : 'Alhadi Ghenniwa';
+    window.scrollTo(0, 0);
+    return addMotion();
+  }, [pathname]);
+
+  return <>
+    <header><div className="wrap">
+      <Link className="name" to="/">Alhadi Ghenniwa</Link>
+      <nav aria-label="Main">{navigation.map(([path, label]) => <NavLink key={path} to={path} end={path === '/'}>{label}</NavLink>)}</nav>
+    </div></header>
+    <main key={pathname}>
+      <Routes>
+        <Route path="/" element={<About red={red} onSwap={() => setRed(!red)} />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/robotics" element={<Robotics />} />
+        <Route path="/academics" element={<Academics />} />
+        <Route path="/music" element={<Music />} />
+        <Route path="/deca" element={<Deca />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </main>
+    <div className="beam"><PatrolBot page={pathname} /></div>
+    <footer><div className="wrap"><h2>Get in touch</h2><p>Based in London, Ontario.</p>
+<a className="btn" target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/alhadi-ghenniwa-940b81320">Message me on LinkedIn</a><a className="btn alt" target="_blank" rel="noreferrer" href="https://github.com/ThatLibyanGuy759">See my GitHub</a></div></footer>
+  </>;
+}
