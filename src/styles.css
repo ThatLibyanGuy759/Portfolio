@@ -358,3 +358,52 @@ main section.community,main section.community:last-of-type{background:var(--team
 .community .quad>.box h3{margin:0 0 8px}
 .community .quad>.box p{margin:0}
 @media(max-width:700px){.community .quad{grid-template-columns:1fr}}
+
+/* phones */
+@media(max-width:600px){
+header .wrap{padding:8px 12px 6px;gap:2px}
+.name{font-size:1.5rem;padding:0 4px}
+header nav{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:2px;overflow-x:auto;scrollbar-width:none}
+header nav a{flex:0 0 auto;display:flex;align-items:center;min-height:40px;padding:0 7px;font-size:.84rem}
+.name{display:inline-flex;align-items:center;min-height:40px}
+h1{font-size:clamp(3rem,15vw,4.2rem)}
+h2{font-size:2.5rem}
+.title{padding:32px 0 30px}
+.title h1{font-size:clamp(3rem,15vw,4.2rem)}
+.title p{font-size:1.1rem;margin-top:12px}
+/* keep title decorations off the words */
+.decor.code,.decor.grades,.decor.notes{display:none}
+.gear.t1{width:76px;right:-18px;top:-14px}
+.gear.t2{width:46px;right:52px;top:6px}
+.gear.t3{display:none}
+.decor.case{width:84px;inset:14px 14px auto auto;height:auto;opacity:1}
+section{padding:48px 0}
+.hero{padding-top:34px}
+.hero+section{padding-top:84px}
+.hero .actions,.hero .row .actions{flex-direction:column;align-self:stretch}
+.hero .row .btn{align-self:stretch}
+.btn{display:block;width:100%;text-align:center;margin:0 0 14px}
+.hero .photo{margin:8px 14px 0}
+.bumper{justify-content:center;text-align:center;margin-top:36px}
+.bumper p{max-width:none}
+.swap{min-height:44px}
+.drive .play-row>div,.drive .play-row .btn{width:100%}
+.field-bar .btn,.field-bar button{min-height:44px}
+}
+@media(max-width:600px){header .wrap{padding-left:8px;padding-right:8px}.name{padding:0 6px}header nav a{flex:1 0 auto;justify-content:center;padding:0 4px;font-size:.8rem}}
+@media(max-width:350px){header nav{display:grid;grid-template-columns:repeat(3,1fr)}}
+main{overflow-x:clip}
+
+/* phones: pictures first, then the words that go with them */
+@media(max-width:759px){
+.hero .row>.photo{order:-1}
+.proj.two>div:last-child{order:-1}
+.two>.shots{order:-1}
+.p-robotics .floor>.wrap{display:flex;flex-direction:column}
+.p-robotics .floor>.wrap>h2{order:-2}
+.p-robotics .floor .two.photos{order:-1;margin:0 0 24px}
+.proj .stats,.proj .reveal.in .stats{grid-template-columns:1fr;gap:12px}
+.stats>div{font-size:1rem;text-wrap:balance}
+.proj .stats>div{padding:0 16px 14px}
+.proj .stats b{margin-bottom:12px;padding:20px 12px 18px;font-size:3rem}
+}
