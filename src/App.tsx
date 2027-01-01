@@ -27,8 +27,7 @@ function About({ red, onSwap }: { red: boolean; onSwap: () => void }) {
 <section><div className="wrap two">
 <div><h2>Hi, I'm Alhadi.</h2><p className="lead">My full name is Alhadi Hamada Ghenniwa. I'm a Grade 11 student with a passion for STEM, learning about new technologies and how to make them work.</p></div>
 <div><p>I have a passion for computer science, software engineering, and robotics. From movies to competitions, there is always something new for me to discover in these fields.</p><br/>
-<p>Programming is another form of art. An empty C# file is an open canvas where I can create a world full of innovation.</p><br/>
-<p>I hope to get into my dream universities, find a good job, and keep doing what I enjoy most.</p></div>
+<p>Programming is another form of art. An empty C# file is an open canvas where I can create a world full of innovation.</p><br/></div>
 </div></section>
 <section className="dark story"><div className="wrap">
 <p className="say">I've been programming for about <em>ten years</em>, six of them in <em>Unity</em>. Our game Kitchen Queue finished in the <em>top 7%</em> for enjoyment at GMTK Game Jam 2026.</p>
@@ -37,9 +36,9 @@ function About({ red, onSwap }: { red: boolean; onSwap: () => void }) {
 <Ticker items={['Go', 'HTML', 'CSS', 'React', 'Flask', 'Flutter', 'Unity']} back />
 </section>
 <section className="floor"><div className="wrap"><h2>Things I've made</h2><div className="three">
-<Link className="box" to="/projects"><h3>Kitchen Queue</h3><p>A game jam entry where I handled all the software.</p></Link>
-<Link className="box" to="/projects"><h3>Clerkly</h3><p>A legal workflow prototype built in a six-hour hackathon.</p></Link>
-<Link className="box" to="/projects"><h3>SONORA</h3><p>A desktop music production app I'm building in C++.</p></Link>
+<Link className="box" to="/projects#kitchen-queue"><h3>Kitchen Queue</h3><p>A game jam entry where I handled all the software.</p></Link>
+<Link className="box" to="/projects#clerkly"><h3>Clerkly</h3><p>A legal workflow prototype built in a six-hour hackathon.</p></Link>
+<Link className="box" to="/projects#sonora"><h3>SONORA</h3><p>A desktop music production app I'm building in C++.</p></Link>
 </div></div></section>
   </>;
 }
@@ -48,14 +47,14 @@ function Projects() {
   return <div className="p-projects">
 <div className="title"><Decor kind="code" /><div className="wrap"><h1>Projects</h1><p>What I made and where I contributed.</p></div></div>
 <section><div className="wrap">
-<article className="proj two"><div><h2>Kitchen Queue</h2><p>A team game built for GMTK Game Jam 2026.</p>
+<article id="kitchen-queue" className="proj two"><div><h2>Kitchen Queue</h2><p>A team game built for GMTK Game Jam 2026.</p>
 <ul className="pts"><li>Team of four; I implemented all the game functionality.</li><li>Placed in the top 7% for Enjoyment.</li></ul>
 <ul className="chips"><li>Unity</li><li>Game development</li></ul><a className="btn" target="_blank" rel="noreferrer" href="https://fishy-101.itch.io/kitchen-queue">Play Kitchen Queue</a></div>
 <div><img src="/Kitchen%20Queue%20photo.jpg" alt="Kitchen Queue gameplay"/></div></article>
-<article className="proj"><h2>Clerkly</h2><p className="lead">"Verified legal work. Not another meeting summary."</p>
+<article id="clerkly" className="proj"><h2>Clerkly</h2><p className="lead">"Verified legal work. Not another meeting summary."</p>
 <ul className="pts"><li>Built by a team of three in a six-hour CANTerminal Hackathon hosted by CANTutor AI.</li><li>I mainly did the backend: API, SQLite database logic, document generation and VoiceOS integration.</li><li>The demo covers time tracking, transcript-backed facts, document edits, approval invalidation and invoices.</li></ul>
 <p>Hackathon prototype, not validated for real legal use.</p><ul className="chips"><li>Go</li><li>SQLite</li><li>React</li><li>VoiceOS</li></ul></article>
-<article className="proj"><h2>SONORA</h2><p className="lead">A native C++ desktop DAW exploring an affordable music production workflow. In development.</p>
+<article id="sonora" className="proj"><h2>SONORA</h2><p className="lead">A native C++ desktop DAW exploring an affordable music production workflow. In development.</p>
 <ul className="pts"><li>Phase 1: audio device selection and setup, test tone playback, output monitoring and transport controls.</li><li>Creates, saves and reopens real project files.</li></ul>
 <div className="stats"><div><b>98/98</b>automated tests passed at Phase 1</div><div><b>0</b>warnings in Phase 1 Debug and Release builds</div></div><ul className="chips"><li>C++</li><li>Native desktop</li><li>Audio</li></ul></article>
 <article className="proj"><h2>Guitar Legend: The Final Tour</h2><p>Grade 11 Computer Science final project, built in C++ with raylib.</p></article>
@@ -136,15 +135,17 @@ const navigation = [['/', 'About'], ['/projects', 'Projects'], ['/robotics', 'Ro
 
 export default function App() {
   const [red, setRed] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => { document.documentElement.dataset.alliance = red ? 'red' : 'blue'; }, [red]);
   useEffect(() => {
     const label = navigation.find(([path]) => path === pathname)?.[1];
     document.title = label && pathname !== '/' ? `${label} | Alhadi Ghenniwa` : 'Alhadi Ghenniwa';
-    window.scrollTo(0, 0);
+    if (hash) {
+      requestAnimationFrame(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    } else window.scrollTo(0, 0);
     return addMotion();
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return <>
     <header><div className="wrap">
